@@ -10,14 +10,20 @@ import {
 } from "@ja-app/ui/components/dropdown-menu";
 import { Skeleton } from "@ja-app/ui/components/skeleton";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { authClient } from "@/lib/auth-client";
 
 export default function UserMenu() {
   const navigate = useNavigate();
   const { data: session, isPending } = authClient.useSession();
+  const [mounted, setMounted] = useState(false);
 
-  if (isPending) {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted || isPending) {
     return <Skeleton className="h-9 w-24" />;
   }
 
